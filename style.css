@@ -1,0 +1,256 @@
+/* --- 1. Configuración General y Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #0c0c0c;
+    color: #eeeeee;
+    line-height: 1.6;
+}
+
+/* --- 2. Encabezado con Logo en Esquina y Texto Grande --- */
+header {
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/550/library_hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    border-bottom: 4px solid #ff4d4d;
+    padding-bottom: 60px;
+    width: 100%;
+}
+
+.header-top {
+    padding: 10px 5%;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center; 
+    gap: 100px;
+}
+
+.corner-logo {
+    width: 230px;
+    height: 140px;
+    border-radius: 15px;
+    border: 3px solid #ff4d4d;
+    box-shadow: 0 0 25px rgba(255, 77, 77, 0.5);
+    transition: transform 0.3s ease;
+    object-fit: cover;
+}
+
+.corner-logo:hover {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.big-subscribe-text {
+    font-size: 2rem;
+    color: #ffd700;
+    font-weight: 1000;
+    text-transform: uppercase;
+    max-width: 10000px;
+    line-height: 1.1;
+    text-shadow: 5px 5px 5px rgba(0,0,0,1);
+    margin: 0;
+    animation: shine 2.5s infinite;
+}
+
+@keyframes shine {
+    0%, 100% { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+    50% { color: #ffffff; text-shadow: 0 0 25px #ff4d4d; }
+}
+
+.header-main-title {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.header-main-title h1 {
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    color: #ff4d4d;
+    letter-spacing: 5px;
+    margin: 0;
+    text-shadow: 4px 4px 10px rgba(0,0,0,0.8);
+}
+
+/* --- 3. Galería en Cuadrado (Grid 2x2) --- */
+.video-preview {
+    position: relative;
+    max-width: 900px; /* Tamaño grande ajustado */
+    margin: 0 auto 40px auto;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    background-color: #000;
+    padding: 10px;
+    border-radius: 15px;
+    border: 3px solid #ff4d4d;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in; /* Indica que se puede ampliar */
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.grid-img:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+/* --- 4. Ventana Modal (Zoom de Imágenes) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    padding-top: 50px; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.9); 
+    cursor: zoom-out;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    border: 3px solid #ff4d4d;
+    border-radius: 10px;
+    animation: zoomAnim 0.3s ease-out;
+}
+
+@keyframes zoomAnim {
+    from {transform: scale(0.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close:hover { color: #ff4d4d; }
+
+/* --- 5. Cuerpo y Contenedores --- */
+.container {
+    width: 95%;
+    max-width: 1000px;
+    margin: -40px auto 40px auto;
+}
+
+.mod-card {
+    background-color: #1a1a1a;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    border: 1px solid #333;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 30px 0;
+}
+
+h2, h3 {
+    color: #ff4d4d;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.separator {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 30px 0;
+}
+
+/* --- 6. Botón y Tutorial --- */
+.tutorial-container {
+    margin: 40px 0;
+    text-align: center;
+    background-color: #151515;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #333;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.2);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+
+.btn-download {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff4d4d, #b30000);
+    color: #fff;
+    padding: 20px 50px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    box-shadow: 0 6px 20px rgba(255, 77, 77, 0.4);
+}
+
+.btn-download:hover {
+    background: #fff;
+    color: #ff4d4d;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 77, 77, 0.6);
+}
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: #777;
+    font-size: 0.9rem;
+    background-color: #080808;
+}
+
+/* --- 7. Responsividad --- */
+@media (max-width: 800px) {
+    .logo-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .big-subscribe-text { font-size: 1.3rem; }
+    .header-main-title h1 { font-size: 3rem; }
+    .video-preview { max-width: 100%; }
+}
